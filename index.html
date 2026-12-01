@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="mr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#13314D">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Styelo Linen Measurements</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5EEDF;--card:#fff;--ink:#13314D;--mut:#6B5A48;--acc:#C8651B;--pri:#13314D;--onp:#FFF6E9;--line:#E3D6C0;--dg:#B3261E;--ok:#1B6B3A;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1E2D;--card:#16293C;--ink:#F3E9D6;--mut:#B8A98F;--acc:#E58A3C;--pri:#E6D8C3;--onp:#13314D;--line:#2A425A;--dg:#FF8A80;--ok:#7FD19A}}
+:root[data-theme="dark"]{--bg:#0F1E2D;--card:#16293C;--ink:#F3E9D6;--mut:#B8A98F;--acc:#E58A3C;--pri:#E6D8C3;--onp:#13314D;--line:#2A425A;--dg:#FF8A80;--ok:#7FD19A}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Mukta,"Noto Sans Devanagari",system-ui,sans-serif}
+#app{max-width:560px;margin:0 auto;padding:12px 14px 40px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--acc);padding:6px 0 10px;margin-bottom:12px}
+header b{font-size:22px;display:block;letter-spacing:.5px}header small{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+label{display:block;font-size:14px;color:var(--mut);margin:8px 0 2px}
+input,select,textarea{width:100%;font:inherit;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{font-size:13px}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 14px;margin:6px 0;width:100%;cursor:pointer}
+button.pri{background:var(--pri);color:var(--onp)}
+button.sec{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+button.danger{background:transparent;color:var(--dg);border:1.5px solid var(--dg)}
+button.link{background:none;color:var(--acc);width:auto;padding:6px 0}
+button.sm{width:auto;padding:6px 12px;background:var(--pri);color:var(--onp)}
+a.btn{display:block;text-align:center;text-decoration:none;font-weight:600;border-radius:10px;padding:12px 14px;margin:6px 0}a.btn.pri{background:var(--pri);color:var(--onp)}a.btn.sec{border:1.5px solid var(--ink);color:var(--ink)}
+.row{display:flex;gap:8px}.row button{flex:1;font-size:14px;padding:10px 6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.item{display:block;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.item small{display:block;font-weight:400;color:var(--mut)}
+summary{cursor:pointer;font-size:18px}h4{margin:10px 0 0;color:var(--acc)}
+.muted,small{color:var(--mut)}.err{color:var(--dg);min-height:1em}.ok{color:var(--ok)}
+.warn{background:var(--card);border-left:5px solid var(--acc);padding:8px 10px;border-radius:6px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;padding:20px;z-index:9}.ov .card{width:100%}
+</style></head><body><div id="app"></div>
+<script>
+const K='sl_db';let ok=true,db=null;
+try{db=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!db||!Array.isArray(db.c))db={pin:null,c:[],bk:0,lang:'mr'};
+try{localStorage.setItem('sl_t','1')}catch(e){ok=false}
+function sv(){try{localStorage.setItem(K,JSON.stringify(db))}catch(e){ok=false}}
+const h=s=>{let x=5381;for(const c of s+'sl')x=(x*33^c.charCodeAt(0))>>>0;return''+x};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T={title:['Measurements','मापे'],add:['Add customer','ग्राहक जोडा'],search:['Search name or phone','नाव किंवा फोन शोधा'],name:['Name','नाव'],phone:['Phone (10 digits)','फोन (१० अंक)'],save:['Save','सेव्ह करा'],back:['Back','मागे'],del:['Delete customer','ग्राहक डिलीट करा'],share:['Share on WhatsApp','WhatsApp वर पाठवा'],addg:['Add garment','कपडा जोडा'],pick:['Choose garment','कपडा निवडा'],rmg:['Remove this garment','हा कपडा काढा'],backup:['Backup / Restore','बॅकअप / रिस्टोअर'],lock:['Lock','लॉक'],none:['No customers yet','अजून ग्राहक नाहीत'],inch:['All measurements are in inches','सर्व माप इंचात आहेत'],setpin:['Set a 4-digit PIN','४ अंकी PIN सेट करा'],pinwarn:['If you forget the PIN, data cannot be recovered without a backup. This is a basic lock only.','PIN विसरल्यास बॅकअपशिवाय डेटा परत मिळणार नाही. हा फक्त साधा लॉक आहे.'],again:['Repeat PIN','PIN पुन्हा टाका'],unlock:['Unlock','उघडा'],badpin:['PIN must be 4 digits and match','PIN ४ अंकी आणि सारखा हवा'],wrong:['Wrong PIN','चुकीचा PIN'],req:['Enter name and a 10-digit phone number','नाव आणि १० अंकी फोन नंबर टाका'],dup:['This phone number is already saved. Save anyway?','हा फोन नंबर आधीच सेव्ह आहे. तरीही सेव्ह करायचा?'],yes:['Yes','हो'],no:['No','नाही'],delq:['Delete this?','हे डिलीट करायचे?'],bkhelp:['Copy this text and send it to yourself on WhatsApp. To restore on another phone, paste it below.','हा मजकूर कॉपी करून WhatsApp वर स्वतःला पाठवा. दुसऱ्या फोनवर रिस्टोअर करण्यासाठी खाली पेस्ट करा.'],copy:['Copy backup','बॅकअप कॉपी करा'],copied:['Copied. Paste it in WhatsApp.','कॉपी झाले. WhatsApp मध्ये पेस्ट करा.'],restore:['Restore','रिस्टोअर'],paste:['Paste backup text here','बॅकअप मजकूर येथे पेस्ट करा'],merge:['Merge with existing','आहे त्यात जोडा'],replace:['Replace all data','सर्व डेटा बदला'],badbk:['This is not a valid backup','हा बॅकअप योग्य नाही'],bkrem:['Please take a backup this week','या आठवड्यात बॅकअप घ्या'],nostore:['This browser cannot save data. Do not use private mode.','हा ब्राउझर डेटा सेव्ह करू शकत नाही. प्रायव्हेट मोड वापरू नका.'],upd:['Updated','अपडेट'],done:['Done','झाले'],wacust:['Open WhatsApp chat with customer','ग्राहकाशी WhatsApp चॅट उघडा'],waany:['Open WhatsApp and choose a contact','WhatsApp उघडा आणि संपर्क निवडा'],copy2:['Copy message','मेसेज कॉपी करा'],wahelp:['If WhatsApp does not open, tap Copy message and paste it in WhatsApp.','WhatsApp उघडले नाही तर मेसेज कॉपी करून WhatsApp मध्ये पेस्ट करा.']};
+const t=k=>T[k][db.lang==='en'?0:1];
+const F={len:['Length','लांबी'],chest:['Chest','छाती'],waist:['Waist','कंबर'],seat:['Seat','सीट'],shoulder:['Shoulder','खांदा'],sleeve:['Sleeve','बाही'],neck:['Neck','गळा'],cuff:['Cuff','कफ'],thigh:['Thigh','मांडी'],knee:['Knee','गुडघा'],bottom:['Bottom','मोहरी'],rise:['Rise','राईज']};
+const PA=['waist','seat','len','thigh','knee','bottom','rise'],CO=['len','chest','waist','seat','shoulder','sleeve','neck'],WC=['len','chest','waist','shoulder'];
+const G={shirt:['Shirt','शर्ट',[['',,,['len','chest','waist','seat','shoulder','sleeve','neck','cuff']]]],
+pant:['Pant','पॅन्ट',[['',,,PA]]],
+kurta:['Kurta','कुर्ता',[['',,,['len','chest','waist','seat','shoulder','sleeve','neck','bottom']]]],
+modi:['Modi Jacket','मोदी जॅकेट',[['',,,['len','chest','waist','shoulder','neck']]]],
+jodh:['Jodhpuri','जोधपुरी',[['',,,CO]]],
+two:['2 Piece Suit','२ पीस सूट',[['coat','Coat','कोट',CO],['pant','Pant','पॅन्ट',PA]]],
+three:['3 Piece Suit','३ पीस सूट',[['coat','Coat','कोट',CO],['pant','Pant','पॅन्ट',PA],['wc','Waistcoat','वास्कट',WC]]]};
+const kf=(id,f)=>(id?id+'.':'')+f;
+let S={v:db.pin?'unlock':'set',err:'',m:null,q:'',msg:''},d=null,isNew=false;
+const root=document.getElementById('app');
+const gname=k=>G[k][0]+' · '+G[k][1];
+function lst(){const q=S.q.trim().toLowerCase();const a=db.c.filter(c=>!q||c.name.toLowerCase().includes(q)||c.phone.includes(q)).sort((x,y)=>(y.u||0)-(x.u||0));
+return a.length?a.map(c=>`<button class="item" data-a="open" data-id="${esc(c.id)}">${esc(c.name)}<small>${esc(c.phone)} · ${Object.keys(c.g).map(k=>G[k][0]).join(', ')||'—'}</small></button>`).join(''):`<p class="muted">${t('none')}</p>`}
+function gsec(k){const v=d.g[k].v,u=d.g[k].u;return `<details open class="card"><summary><b>${gname(k)}</b></summary>${G[k][2].map(x=>(x[0]?`<h4>${x[1]} · ${x[2]}</h4>`:'')+`<div class="grid">${x[3].map(f=>{const key=kf(x[0],f);return `<label>${F[f][0]} · ${F[f][1]}<input inputmode="decimal" data-g="${k}" data-f="${key}" value="${esc(v[key]==null?'':v[key])}"></label>`}).join('')}</div>`).join('')}${u?`<small>${t('upd')}: ${new Date(u).toLocaleString('en-IN')}</small>`:''}<button class="link" data-a="rmg" data-k="${k}">${t('rmg')}</button></details>`}
+function R(){document.documentElement.lang=db.lang;
+const hd=`<header><div><b>Styelo Linen</b><small>${t('title')} · ${t('inch')}</small></div><button class="sm" data-a="lang">${db.lang==='en'?'मराठी':'English'}</button></header>`;let b='';
+if(S.v==='set')b=`<div class="card"><h3>${t('setpin')}</h3><p class="muted">${t('pinwarn')}</p><label>PIN<input id="p1" type="password" inputmode="numeric" maxlength="4"></label><label>${t('again')}<input id="p2" type="password" inputmode="numeric" maxlength="4"></label><p class="err">${esc(S.err)}</p><button class="pri" data-a="setpin">${t('save')}</button>${S.cancel?`<button class="link" data-a="home">← ${t('back')}</button>`:''}</div>`;
+else if(S.v==='unlock')b=`<div class="card"><label>PIN<input id="p1" type="password" inputmode="numeric" maxlength="4"></label><p class="err">${esc(S.err)}</p><button class="pri" data-a="unlock">${t('unlock')}</button></div>`;
+else if(S.v==='home')b=(!ok?`<p class="warn">${t('nostore')}</p>`:'')+((db.c.length&&Date.now()-db.bk>6048e5)?`<p class="warn">${t('bkrem')}</p>`:'')+`<button class="pri" data-a="new">+ ${t('add')}</button><input id="q" placeholder="${t('search')}" value="${esc(S.q)}"><div id="list">${lst()}</div><div class="row"><button class="sec" data-a="bk">${t('backup')}</button><button class="sec" data-a="chpin">PIN</button><button class="sec" data-a="lock">${t('lock')}</button></div>`;
+else if(S.v==='edit')b=`<button class="link" data-a="home">← ${t('back')}</button><div class="card"><label>${t('name')}<input id="nm" value="${esc(d.name)}"></label><label>${t('phone')}<input id="ph" inputmode="tel" maxlength="10" value="${esc(d.phone)}"></label></div>${Object.keys(d.g).map(gsec).join('')}<div class="card"><label>${t('pick')}<select id="gs">${Object.keys(G).filter(k=>!d.g[k]).map(k=>`<option value="${k}">${gname(k)}</option>`).join('')}</select></label><button class="sec" data-a="addg">${t('addg')}</button></div><p class="err">${esc(S.err)}</p><button class="pri" data-a="save">${t('save')}</button>${isNew?'':`<button class="sec" data-a="share">${t('share')}</button><button class="danger" data-a="delc">${t('del')}</button>`}`;
+else if(S.v==='share'){const ph=d.phone.replace(/\D/g,'');b=`<button class="link" data-a="toedit">← ${t('back')}</button><div class="card"><textarea id="st" readonly rows="10">${esc(S.sh)}</textarea>${ph.length===10?`<a class="btn pri" href="https://wa.me/91${ph}?text=${encodeURIComponent(S.sh)}" target="_blank" rel="noopener">${t('wacust')}</a>`:''}<a class="btn sec" href="https://wa.me/?text=${encodeURIComponent(S.sh)}" target="_blank" rel="noopener">${t('waany')}</a><button class="sec" data-a="cps">${t('copy2')}</button><p class="ok">${esc(S.msg)}</p><p class="muted">${t('wahelp')}</p></div>`}
+else if(S.v==='bk')b=`<button class="link" data-a="home">← ${t('back')}</button><div class="card"><h3>${t('backup')}</h3><p class="muted">${t('bkhelp')}</p><textarea id="bt" readonly rows="5">${esc(JSON.stringify({app:'styelo',c:db.c}))}</textarea><button class="pri" data-a="copy">${t('copy')}</button><p class="ok">${esc(S.msg)}</p></div><div class="card"><h3>${t('restore')}</h3><textarea id="rs" rows="4" placeholder="${t('paste')}"></textarea><p class="err">${esc(S.err)}</p><button class="sec" data-a="merge">${t('merge')}</button><button class="danger" data-a="repl">${t('replace')}</button></div>`;
+root.innerHTML=hd+b+(S.m?`<div class="ov"><div class="card"><p>${esc(S.m.msg)}</p><button class="danger" data-a="yes">${t('yes')}</button><button class="sec" data-a="no">${t('no')}</button></div></div>`:'')}
+function cv(x){const c={id:x.id,name:x.name.trim(),phone:x.phone.replace(/\D/g,''),g:{},u:Date.now()};for(const k in x.g){const v={};for(const f in x.g[k].v){const n=parseFloat(String(x.g[k].v[f]).replace(',','.'));if(n>0)v[f]=n}c.g[k]={v,u:x.g[k].u||0}}return c}
+function sum(c){let s='*Styelo Linen*\n'+c.name+'\n'+c.phone+'\n';for(const k in c.g){s+='\n*'+G[k][0]+' / '+G[k][1]+'*\n';for(const x of G[k][2])for(const f of x[3]){const val=c.g[k].v[kf(x[0],f)];if(val!=null)s+=(x[0]?x[1]+' ':'')+F[f][0]+' / '+F[f][1]+': '+val+' in\n'}}return s}
+function cp(s){try{const a=document.createElement('textarea');a.value=s;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const r=document.execCommand('copy');a.remove();return r}catch(e){return false}}
+function fin(c){const o=db.c.find(z=>z.id===c.id);for(const k in c.g)if(!o||!o.g[k]||JSON.stringify(o.g[k].v)!==JSON.stringify(c.g[k].v))c.g[k].u=Date.now();const i=db.c.findIndex(z=>z.id===c.id);if(i<0)db.c.push(c);else db.c[i]=c;sv();S.v='home';S.err='';d=null;S.m=null;R()}
+function imp(rep,tx){let j;try{j=JSON.parse(String(tx).trim())}catch(e){}
+if(!j||j.app!=='styelo'||!Array.isArray(j.c)){S.err=t('badbk');R();return}
+if(rep)db.c=j.c;else j.c.forEach(c=>{const i=db.c.findIndex(z=>z.id===c.id);if(i<0)db.c.push(c);else if((c.u||0)>(db.c[i].u||0))db.c[i]=c});sv();S.err='';S.msg=t('done');S.m=null;R()}
+const ask=(msg,fn)=>{S.m={msg,fn};R()};
+document.addEventListener('input',e=>{const x=e.target;
+if(x.id==='q'){S.q=x.value;document.getElementById('list').innerHTML=lst()}
+else if(x.id==='nm')d.name=x.value;else if(x.id==='ph')d.phone=x.value;
+else if(x.dataset.g)d.g[x.dataset.g].v[x.dataset.f]=x.value});
+document.addEventListener('click',e=>{const x=e.target.closest('[data-a]');if(!x)return;const a=x.dataset.a,p1=document.getElementById('p1'),V=p1?p1.value:'';S.err='';
+if(a==='lang'){db.lang=db.lang==='en'?'mr':'en';sv();R()}
+else if(a==='setpin'){const p2=document.getElementById('p2').value;if(/^\d{4}$/.test(V)&&V===p2){db.pin=h(V);sv();S={v:'home',err:'',m:null,q:'',msg:''}}else S.err=t('badpin');R()}
+else if(a==='unlock'){if(h(V)===db.pin)S.v='home';else S.err=t('wrong');R()}
+else if(a==='chpin'){S={v:'set',err:'',m:null,q:'',msg:'',cancel:1};R()}
+else if(a==='lock'){S.v=db.pin?'unlock':'set';R()}
+else if(a==='home'){S.v='home';S.cancel=0;d=null;S.msg='';R()}
+else if(a==='new'){d={id:Date.now().toString(36),name:'',phone:'',g:{}};isNew=true;S.v='edit';R()}
+else if(a==='open'){d=JSON.parse(JSON.stringify(db.c.find(c=>c.id===x.dataset.id)));isNew=false;S.v='edit';R()}
+else if(a==='addg'){const k=document.getElementById('gs').value;if(k)d.g[k]={v:{},u:0};R()}
+else if(a==='rmg'){const k=x.dataset.k;ask(t('delq'),()=>{delete d.g[k]})}
+else if(a==='save'){const c=cv(d);if(!c.name||c.phone.length!==10){S.err=t('req');R();return}
+if(db.c.some(z=>z.phone===c.phone&&z.id!==c.id))ask(t('dup'),()=>fin(c));else fin(c)}
+else if(a==='share'){S.sh=sum(cv(d));S.msg='';S.v='share';R()}
+else if(a==='toedit'){S.v='edit';S.msg='';R()}
+else if(a==='cps'){S.msg=cp(document.getElementById('st').value)?t('copied'):'';R()}
+else if(a==='delc'){const id=d.id;ask(t('delq'),()=>{db.c=db.c.filter(c=>c.id!==id);sv();S.v='home';d=null})}
+else if(a==='bk'){S.v='bk';S.msg='';R()}
+else if(a==='copy'){const s=document.getElementById('bt').value;if(cp(s)){db.bk=Date.now();sv();S.msg=t('copied')}else{document.getElementById('bt').select();S.msg='';}R()}
+else if(a==='merge')imp(false,document.getElementById('rs').value);
+else if(a==='repl'){const tx=document.getElementById('rs').value;ask(t('replace')+'?',()=>imp(true,tx))}
+else if(a==='yes'){const f=S.m.fn;S.m=null;f();if(S.v!=='home'||!S.m)R()}
+else if(a==='no'){S.m=null;R()}});
+R();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('service-worker.js').catch(function(){})})}</script></body></html>
